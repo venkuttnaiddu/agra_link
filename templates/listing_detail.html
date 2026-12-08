@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.crop_name }} - Listing Detail{% endblock %}
+{% block content %}
+
+<section class="detail-section">
+  <div class="detail-card">
+    <div class="detail-top">
+      <h1>{{ listing.crop_name }}</h1>
+      {% if listing.is_organic %}<span class="badge-organic">Organic</span>{% endif %}
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-stat"><span class="stat-label">Farmer</span><span class="stat-value">{{ listing.farmer.name }}</span></div>
+      <div class="detail-stat"><span class="stat-label">Location</span><span class="stat-value">{{ listing.district }}, {{ listing.state }}</span></div>
+      <div class="detail-stat"><span class="stat-label">Area Grown</span><span class="stat-value">{{ listing.area_acres }} acres</span></div>
+      <div class="detail-stat"><span class="stat-label">Quantity Available</span><span class="stat-value">{{ listing.quantity_kg }} kg</span></div>
+      <div class="detail-stat"><span class="stat-label">Price</span><span class="stat-value">₹{{ '%.2f' % listing.price_per_kg }} / kg</span></div>
+      <div class="detail-stat"><span class="stat-label">Listed On</span><span class="stat-value">{{ listing.date_added.strftime('%d %b %Y') if listing.date_added else '—' }}</span></div>
+    </div>
+
+    {% if current_user.role == 'consumer' %}
+      <div class="buy-box" id="buyBox">
+        {% if revealed %}
+          <div class="contact-reveal">
+            <p>You're connected! Contact <strong>{{ listing.farmer.name }}</strong> directly to arrange purchase:</p>
+            <p class="phone-number">📞 {{ listing.farmer.phone }}</p>
+          </div>
+        {% else %}
+          {# The phone number is only sent after this POST, so it is not in the page source beforehand #}
+          <form method="POST" action="{{ url_for('reveal_contact', listing_id=listing.id) }}">
+            <button type="submit" class="btn-primary full-width">Buy Now</button>
+          </form>
+        {% endif %}
+      </div>
+    {% elif current_user.role == 'farmer' %}
+      <p class="muted">Farmer accounts browse listings for market reference. Switch to a consumer account to buy.</p>
+    {% endif %}
+
+    <a href="{{ url_for('crop_listings', crop_name=listing.crop_name) }}" class="btn-outline">← Back to {{ listing.crop_name }} listings</a>
+  </div>
+</section>
+
+{% endblock %}

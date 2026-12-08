@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Log In</h1>
+    <form method="POST">
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" required placeholder="e.g. 9876543210">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="Your password">
+
+      <button type="submit" class="btn-primary full-width">Log In</button>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Sign up</a></p>
+  </div>
+</section>
+{% endblock %}

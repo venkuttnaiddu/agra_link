@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <h1>Welcome, {{ current_user.name }}</h1>
+  <p>Account type: <strong>{{ current_user.role | capitalize }}</strong></p>
+</section>
+
+{% if current_user.role == 'farmer' %}
+  <section class="dashboard-section">
+    <div class="dashboard-toolbar">
+      <h2>Your Crop Listings</h2>
+      <a href="{{ url_for('add_crop') }}" class="btn-primary">+ Add Crop Listing</a>
+    </div>
+
+    {% if my_listings %}
+    <div class="table-wrap">
+      <table class="listing-table">
+        <thead>
+          <tr>
+            <th>Crop</th><th>Area (acres)</th><th>Quantity (kg)</th>
+            <th>Price/kg (₹)</th><th>Organic</th><th>Location</th><th>Added On</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in my_listings %}
+          <tr>
+            <td>{{ l.crop_name }}</td>
+            <td>{{ l.area_acres }}</td>
+            <td>{{ l.quantity_kg }}</td>
+            <td>₹{{ '%.2f' % l.price_per_kg }}</td>
+            <td>{{ 'Yes' if l.is_organic else 'No' }}</td>
+            <td>{{ l.district }}, {{ l.state }}</td>
+            <td>{{ l.date_added.strftime('%d %b %Y') if l.date_added else '—' }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('delete_crop', listing_id=l.id) }}" onsubmit="return confirm('Remove this listing?');">
+                <button type="submit" class="btn-danger-small">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="muted">You haven't added any crop listings yet. Click "Add Crop Listing" to get started.</p>
+    {% endif %}
+  </section>
+{% else %}
+  <section class="dashboard-section">
+    <h2>Start Browsing</h2>
+    <p class="muted">Explore crop categories on the home page to find verified farmers near you.</p>
+    <a href="{{ url_for('index') }}" class="btn-primary">Browse Crops</a>
+  </section>
+{% endif %}
+
+{% endblock %}

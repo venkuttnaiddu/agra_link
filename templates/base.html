@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Agro Link{% endblock %} | Geo-Aware Direct Farmer to Consumer Supply Chain</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark">AL</span>
+      <span class="brand-text">Agro Link</span>
+    </a>
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('district_info') }}">Geo Intelligence</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% if current_user.role == 'farmer' %}
+          <a href="{{ url_for('add_crop') }}">Add Crop</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="btn-outline-small">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="btn-primary-small">Sign Up</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="flash-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>Geo-Aware Direct Farmer to Consumer Supply Chain &mdash; Connecting Farms Directly to Buyers.</p>
+</footer>
+
+</body>
+</html>

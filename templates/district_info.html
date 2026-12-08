@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Geo Intelligence{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <h1>Geo-Aware Intelligence</h1>
+  <p>Select a state and district to view land fertility, soil purity, and top crops grown there.</p>
+</section>
+
+<section class="selector-section">
+  <form method="GET" class="selector-form">
+    <div class="form-row">
+      <label for="state">State</label>
+      <select name="state" id="state" onchange="this.form.submit()">
+        <option value="">-- Select State --</option>
+        {% for s in states %}
+          <option value="{{ s }}" {% if s == selected_state %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    {% if selected_state %}
+    <div class="form-row">
+      <label for="district">District</label>
+      <select name="district" id="district" onchange="this.form.submit()">
+        <option value="">-- Select District --</option>
+        {% for d in districts %}
+          <option value="{{ d }}" {% if d == selected_district %}selected{% endif %}>{{ d }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+  </form>
+
+  {% if info %}
+  <div class="info-card">
+    <h2>{{ selected_district }}, {{ selected_state }}</h2>
+    <div class="info-grid">
+      <div class="info-stat">
+        <span class="stat-label">Top Crops Grown</span>
+        <span class="stat-value">{{ info.top_crops | join(', ') }}</span>
+      </div>
+      <div class="info-stat">
+        <span class="stat-label">Soil Type</span>
+        <span class="stat-value">{{ info.soil_type }}</span>
+      </div>
+      <div class="info-stat">
+        <span class="stat-label">Land Fertility Index</span>
+        <span class="stat-value">{{ info.fertility_index }} / 100</span>
+      </div>
+      <div class="info-stat">
+        <span class="stat-label">NPK Levels</span>
+        <span class="stat-value">{{ info.npk }}</span>
+      </div>
+      <div class="info-stat">
+        <span class="stat-label">Organic Carbon</span>
+        <span class="stat-value">{{ info.organic_carbon }}</span>
+      </div>
+      <div class="info-stat">
+        <span class="stat-label">Soil Purity Score</span>
+        <span class="stat-value">{{ info.soil_purity_score }} / 100</span>
+      </div>
+    </div>
+  </div>
+  {% elif selected_state and not selected_district %}
+    <p class="muted">Now choose a district above to see its detailed soil and fertility profile.</p>
+  {% elif not selected_state %}
+    <p class="muted">Choose a state to begin exploring geo-aware soil intelligence.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Geo-Aware Direct Farmer to Consumer Supply Chain</h1>
+    <p class="hero-sub">Connecting Farms Directly to Buyers</p>
+    <p class="hero-desc">
+      Traditional agricultural supply chains suffer from excessive intermediary exploitation,
+      resulting in low farmer margins and unverified produce origins for buyers. Agro Link bridges
+      this gap with a Python-driven platform offering interactive map integration, state-wise land
+      fertility rates, threshold soil values, and soil purity verification &mdash; giving consumers
+      verifiable food traceability and direct purchasing power.
+    </p>
+    <div class="hero-actions">
+      <a href="#crops" class="btn-primary">Browse Crops</a>
+      <a href="{{ url_for('district_info') }}" class="btn-outline">Explore Geo Intelligence</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🌍</div>
+    <h3>Geo-Aware Intelligence</h3>
+    <p>Utilizes location services to analyze state-specific soil data, land fertility rates, and soil purity levels directly on interactive maps.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌾</div>
+    <h3>Direct Crop Purchasing</h3>
+    <p>Allows consumers to browse and purchase crops such as Paddy, Rice, and Jowar directly from verified origin farmland.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📈</div>
+    <h3>Price Analytics</h3>
+    <p>Equips farmers with real-time regional demand analytics, empowering them to eliminate middlemen and achieve fair price realization.</p>
+  </div>
+</section>
+
+<section id="crops" class="crop-section">
+  <h2>Browse Crops</h2>
+  <p class="section-sub">Select a crop to view current listings direct from verified farmers.</p>
+  <div class="crop-grid">
+    {% for crop in crop_list %}
+    <a href="{{ url_for('crop_listings', crop_name=crop) }}" class="crop-card">
+      <div class="crop-card-name">{{ crop }}</div>
+      <div class="crop-card-count">{{ crop_counts[crop] }} listing{{ 's' if crop_counts[crop] != 1 else '' }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="info-block">
+  <h2>Which District Grows What?</h2>
+  <p class="section-sub">A quick reference &mdash; for full soil and fertility data, see Geo Intelligence.</p>
+  <p class="muted">Select any state and district on the Geo Intelligence page to see its top crops, soil type,
+  fertility index, NPK levels, and soil purity score.</p>
+  <a href="{{ url_for('district_info') }}" class="btn-outline">View Full Geo Intelligence Data →</a>
+</section>
+
+<section class="arch-section">
+  <h2>Location-Intelligent Architecture</h2>
+  <p>The system leverages state-wise land mapping to present crucial agronomic data:</p>
+  <ul class="arch-list">
+    <li><strong>Land Fertility Rate:</strong> Detailed NPK and organic carbon indices mapped by region.</li>
+    <li><strong>Threshold Soil Values:</strong> Real-time soil purity and crop suitability scores for Paddy, Rice, and Jowar.</li>
+    <li><strong>Direct Ordering:</strong> Seamless connection linking buyers directly to farmer contact for purchase.</li>
+  </ul>
+</section>
+
+<section class="arch-section alt">
+  <h2>System Architecture</h2>
+  <div class="tier-grid">
+    <div class="tier-card">
+      <span class="tier-num">1</span>
+      <h4>Soil & Farm Data Tier</h4>
+      <p>Stores geo-coordinates, soil purity ratings, land fertility metrics, and crop upload listings for state farms.</p>
+    </div>
+    <div class="tier-card">
+      <span class="tier-num">2</span>
+      <h4>Web Framework</h4>
+      <p>Processes regional demand analytics, geo-location spatial mapping, and interactive land threshold verification.</p>
+    </div>
+    <div class="tier-card">
+      <span class="tier-num">3</span>
+      <h4>Consumer Interface</h4>
+      <p>Interactive web views where consumers see origin verification, select produce, and connect directly with farmers to buy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="goals-section">
+  <h2>Our Goals</h2>
+  <div class="goals-grid">
+    <div class="goal-item">
+      <h4>Geo-Awareness & Traceability</h4>
+      <p>Provide real-time state and land-level soil fertility, purity, and crop threshold metrics to consumers.</p>
+    </div>
+    <div class="goal-item">
+      <h4>Disintermediation</h4>
+      <p>Completely eliminate middlemen to ensure fair pricing for consumers and maximum profit retention for farmers.</p>
+    </div>
+    <div class="goal-item">
+      <h4>Multi-Crop Marketplace</h4>
+      <p>Support diverse staple grains including Rice, Paddy, Jowar, Cotton, Dal, Wheat, and Maize with verified farm listings.</p>
+    </div>
+    <div class="goal-item">
+      <h4>Market Price Analytics</h4>
+      <p>Supply farmers with actionable demand trends across different states to optimize crop sales decisions.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ crop_name }} Listings{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <h1>{{ crop_name }} Listings</h1>
+  <p>Browse verified farmers currently selling {{ crop_name }}.</p>
+</section>
+
+<section class="listings-section">
+  {% if listings %}
+  <div class="listing-grid">
+    {% for l in listings %}
+    <div class="listing-card">
+      <div class="listing-card-top">
+        <h3>{{ l.crop_name }}</h3>
+        {% if l.is_organic %}<span class="badge-organic">Organic</span>{% endif %}
+      </div>
+      <p class="listing-farmer">Farmer: {{ l.farmer.name }}</p>
+      <p class="listing-loc">📍 {{ l.district }}, {{ l.state }}</p>
+      <div class="listing-stats">
+        <span>Area: {{ l.area_acres }} acres</span>
+        <span>Qty: {{ l.quantity_kg }} kg</span>
+      </div>
+      <div class="listing-price">₹{{ '%.2f' % l.price_per_kg }} / kg</div>
+      <a href="{{ url_for('listing_detail', listing_id=l.id) }}" class="btn-primary full-width">View & Buy</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="muted">No {{ crop_name }} listings yet. Check back soon, or sign up as a farmer to add one.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

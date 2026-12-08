@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Create Account</h1>
+    <form method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required placeholder="Your full name">
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit phone number" placeholder="e.g. 9876543210">
+
+      <label for="role">I am a</label>
+      <select id="role" name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="farmer">Farmer (I want to sell crops)</option>
+        <option value="consumer">Consumer (I want to buy crops)</option>
+      </select>
+
+      <label for="state">State</label>
+      <select id="state" name="state" onchange="loadDistricts()">
+        <option value="">-- Select State (optional) --</option>
+        {% for s in states %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="district">District</label>
+      <select id="district" name="district" data-optional="true">
+        <option value="">-- Select State First --</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required minlength="6" placeholder="Choose a password (min 6 characters)">
+
+      <button type="submit" class="btn-primary full-width">Sign Up</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/district-select.js') }}"></script>
+{% endblock %}
