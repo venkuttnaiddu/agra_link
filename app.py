@@ -97,6 +97,11 @@ def load_user(user_id):
     return db.session.get(User, int(user_id))
 
 
+# Create database tables for production servers such as Gunicorn too.
+with app.app_context():
+    db.create_all()
+
+
 # ---------------------------------------------------------------------------
 # Routes - Public
 # ---------------------------------------------------------------------------
@@ -370,7 +375,5 @@ def forbidden(e):
 # Entry point
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
     # Debug mode is for local development only. Set FLASK_DEBUG=0 to turn it off.
     app.run(debug=os.environ.get("FLASK_DEBUG", "1") == "1")
